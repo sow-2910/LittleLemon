@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from rest_framework.authtoken.views import obtain_auth_token
 
 urlpatterns = [
     path('', views.index, name='index'),
@@ -15,4 +16,5 @@ urlpatterns = [
         views.SingleMenuItemView.as_view(),
         name='single-menu-item'
     ),
+    path('api-token-auth/', obtain_auth_token, name='api-token-auth'),
 ]

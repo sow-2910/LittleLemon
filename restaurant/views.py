@@ -11,6 +11,8 @@ from rest_framework.generics import (
 from .models import Menu, Booking
 from .serializers import MenuSerializer, BookingSerializer
 
+from rest_framework.permissions import IsAuthenticated
+
 
 # Homepage
 def index(request):
@@ -19,6 +21,7 @@ def index(request):
 
 # Booking API - GET and POST
 class BookingView(APIView):
+    permission_classes = [IsAuthenticated]  # Require authentication for all actions
     def get(self, request):
         bookings = Booking.objects.all()
         serializer = BookingSerializer(bookings, many=True)
@@ -36,6 +39,7 @@ class BookingView(APIView):
 class BookingViewSet(ModelViewSet):
     queryset = Booking.objects.all()
     serializer_class = BookingSerializer
+    permission_classes = [IsAuthenticated]  # Require authentication for all actions
 
 # Menu API - GET all items and POST new items
 class MenuItemView(ListCreateAPIView):
