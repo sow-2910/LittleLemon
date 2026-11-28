@@ -1,12 +1,14 @@
 from rest_framework import serializers
-from restaurant.models import Menu, Booking
+from .models import Menu, Booking
+
 
 class MenuSerializer(serializers.ModelSerializer):
     class Meta:
         model = Menu
-        fields = '__all__'
+        fields = ['id', 'title', 'price', 'inventory']
+
 
 class BookingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Booking
-        fields = '__all__'
+        fields = ['id', 'name', 'no_of_guests', 'bookingDate']
