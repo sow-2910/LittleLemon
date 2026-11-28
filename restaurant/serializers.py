@@ -11,4 +11,4 @@ class MenuSerializer(serializers.ModelSerializer):
 class BookingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Booking
-        fields = ['id', 'name', 'no_of_guests', 'bookingDate']
+        fields = "__all__"

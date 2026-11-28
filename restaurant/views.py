@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.viewsets import ModelViewSet
 from rest_framework.generics import (
     ListCreateAPIView,
     RetrieveUpdateAPIView,
@@ -31,7 +32,10 @@ class BookingView(APIView):
             return Response(serializer.data, status=201)
 
         return Response(serializer.errors, status=400)
-
+    
+class BookingViewSet(ModelViewSet):
+    queryset = Booking.objects.all()
+    serializer_class = BookingSerializer
 
 # Menu API - GET all items and POST new items
 class MenuItemView(ListCreateAPIView):
