@@ -25,4 +25,8 @@ urlpatterns = [
 
     # Preserve existing root URLs
     path('', include('restaurant.urls')),
+
+    #Djoser authentication URLs 
+    path('auth/', include('djoser.urls')),
+    path('auth/', include('djoser.urls.authtoken')),
 ]
